@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — About</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-text">
+                <strong>PNEUMO</strong><span>.AI</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html">Analyze</a>
+            <a href="explain.html">Explain AI</a>
+            <a href="insights.html">Insights</a>
+            <a href="about.html" class="active">About</a>
+            <a href="/assistant.html">Assistant</a>
+        </nav>
+
+        <button class="nav-assistant">
+            <span class="status-dot"></span>
+            AI Assistant
+            <span class="arrow">↗</span>
+        </button>
+
+    </header>
+
+
+    <main class="about-page">
+
+        <!-- HERO -->
+
+        <section class="about-hero">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    ABOUT PNEUMO.AI
+                </div>
+
+                <h1>
+                    Making medical AI
+                    <span>more explainable.</span>
+                </h1>
+
+                <p>
+                    PneumoAI is an educational and research prototype
+                    for three-class pneumonia classification from
+                    chest X-ray images, combining deep learning with
+                    visual explainability.
+                </p>
+
+            </div>
+
+            <div class="about-badge">
+
+                <div class="badge-icon">✦</div>
+
+                <strong>
+                    EXPLAINABLE
+                    <br>
+                    MEDICAL AI
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- MISSION -->
+
+        <section class="about-mission">
+
+            <div class="about-number">
+                01
+            </div>
+
+            <div>
+
+                <span class="section-label">
+                    THE IDEA
+                </span>
+
+                <h2>
+                    Prediction is only
+                    <span>the beginning.</span>
+                </h2>
+
+                <p>
+                    A classification model can produce an answer,
+                    but understanding how the model reached that
+                    output is equally important. PneumoAI combines
+                    pneumonia classification with Grad-CAM based
+                    visual explanation to make model behavior easier
+                    to inspect.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TECHNOLOGY -->
+
+        <section class="about-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        TECHNOLOGY STACK
+                    </span>
+
+                    <h2>
+                        Built as an AI pipeline.
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="technology-grid">
+
+                <div class="technology-card">
+
+                    <div class="tech-number">01</div>
+
+                    <div class="tech-icon">CV</div>
+
+                    <h3>
+                        Computer Vision
+                    </h3>
+
+                    <p>
+                        Chest X-ray images are processed as visual
+                        input for automated classification.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <div class="tech-number">02</div>
+
+                    <div class="tech-icon">DL</div>
+
+                    <h3>
+                        Deep Learning
+                    </h3>
+
+                    <p>
+                        EfficientNet-B0 is used as the underlying
+                        convolutional neural network architecture.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <div class="tech-number">03</div>
+
+                    <div class="tech-icon">XAI</div>
+
+                    <h3>
+                        Explainable AI
+                    </h3>
+
+                    <p>
+                        Grad-CAM provides a visual representation of
+                        regions receiving stronger model activation.
+                    </p>
+
+                </div>
+
+
+                <div class="technology-card">
+
+                    <div class="tech-number">04</div>
+
+                    <div class="tech-icon">API</div>
+
+                    <h3>
+                        Model Serving
+                    </h3>
+
+                    <p>
+                        The trained model is integrated into a local
+                        application through a Flask backend.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PIPELINE -->
+
+        <section class="about-pipeline">
+
+            <div class="pipeline-intro">
+
+                <span class="section-label">
+                    SYSTEM FLOW
+                </span>
+
+                <h2>
+                    From image to explanation.
+                </h2>
+
+            </div>
+
+
+            <div class="about-flow">
+
+                <div class="flow-card">
+
+                    <span>01</span>
+
+                    <strong>
+                        X-ray
+                    </strong>
+
+                    <small>
+                        Image input
+                    </small>
+
+                </div>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <div class="flow-card">
+
+                    <span>02</span>
+
+                    <strong>
+                        Preprocess
+                    </strong>
+
+                    <small>
+                        224 × 224
+                    </small>
+
+                </div>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <div class="flow-card">
+
+                    <span>03</span>
+
+                    <strong>
+                        EfficientNet
+                    </strong>
+
+                    <small>
+                        Feature extraction
+                    </small>
+
+                </div>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <div class="flow-card">
+
+                    <span>04</span>
+
+                    <strong>
+                        Prediction
+                    </strong>
+
+                    <small>
+                        3 classes
+                    </small>
+
+                </div>
+
+
+                <div class="flow-arrow">
+                    →
+                </div>
+
+
+                <div class="flow-card xai-flow">
+
+                    <span>05</span>
+
+                    <strong>
+                        Grad-CAM
+                    </strong>
+
+                    <small>
+                        Visual explanation
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODEL -->
+
+        <section class="about-model">
+
+            <div class="model-visual">
+
+                <div class="model-orbit orbit-one"></div>
+                <div class="model-orbit orbit-two"></div>
+
+                <div class="model-core">
+                    <span>AI</span>
+                    <strong>3</strong>
+                    <small>CLASSES</small>
+                </div>
+
+            </div>
+
+
+            <div class="model-description">
+
+                <span class="section-label">
+                    MODEL
+                </span>
+
+                <h2>
+                    EfficientNet-B0
+                </h2>
+
+                <p>
+                    The trained model performs three-class
+                    classification across:
+                </p>
+
+
+                <div class="class-pills">
+
+                    <span>NORMAL</span>
+                    <span>BACTERIAL</span>
+                    <span>VIRAL</span>
+
+                </div>
+
+
+                <div class="model-details">
+
+                    <div>
+                        <span>Input</span>
+                        <strong>224 × 224</strong>
+                    </div>
+
+                    <div>
+                        <span>Parameters</span>
+                        <strong>4.01M</strong>
+                    </div>
+
+                    <div>
+                        <span>Test Accuracy</span>
+                        <strong>82.92%</strong>
+                    </div>
+
+                    <div>
+                        <span>Macro F1</span>
+                        <strong>82.24%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIMITATIONS -->
+
+        <section class="limitations-card">
+
+            <div class="limitation-icon">
+                !
+            </div>
+
+            <div>
+
+                <span class="section-label">
+                    IMPORTANT
+                </span>
+
+                <h2>
+                    Research prototype, not a clinical diagnosis.
+                </h2>
+
+                <p>
+                    PneumoAI is intended for educational and research
+                    purposes. Model predictions and Grad-CAM
+                    visualizations should not be used as a substitute
+                    for professional medical evaluation or clinical
+                    decision-making.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="about-cta">
+
+            <div>
+
+                <span class="section-label">
+                    EXPLORE THE SYSTEM
+                </span>
+
+                <h2>
+                    Ready to analyze an X-ray?
+                </h2>
+
+            </div>
+
+            <a href="analyze.html" class="primary-btn">
+
+                <span>
+                    Start Analysis
+                </span>
+
+                <span class="btn-icon">
+                    ↗
+                </span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

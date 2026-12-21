@@ -1,0 +1,9 @@
+﻿flask
+werkzeug
+torch
+torchvision
+numpy
+opencv-python
+Pillow
+requests
+python-dotenv

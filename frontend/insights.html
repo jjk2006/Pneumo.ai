@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — Model Insights</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-text">
+                <strong>PNEUMO</strong><span>.AI</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html">Analyze</a>
+            <a href="explain.html">Explain AI</a>
+            <a href="insights.html" class="active">Insights</a>
+            <a href="about.html">About</a>
+            <a href="/assistant.html">Assistant</a>
+        </nav>
+
+        <button class="nav-assistant">
+            <span class="status-dot"></span>
+            AI Assistant
+            <span class="arrow">↗</span>
+        </button>
+
+    </header>
+
+
+    <main class="insights-page">
+
+        <!-- HEADER -->
+        <section class="insights-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    MODEL INSIGHTS
+                </div>
+
+                <h1>
+                    Behind the
+                    <span>model.</span>
+                </h1>
+
+                <p>
+                    Evaluation results from the final EfficientNet-B0
+                    pneumonia classification model on the unseen test set.
+                </p>
+
+            </div>
+
+            <div class="evaluation-chip">
+                <span class="status-dot"></span>
+                FINAL TEST EVALUATION
+            </div>
+
+        </section>
+
+
+        <!-- TOP METRICS -->
+        <section class="metric-grid">
+
+            <div class="metric-card featured">
+                <span>TEST ACCURACY</span>
+                <strong>82.92%</strong>
+                <small>878 unseen test images</small>
+            </div>
+
+            <div class="metric-card">
+                <span>MACRO F1</span>
+                <strong>82.24%</strong>
+                <small>Balanced class-level performance</small>
+            </div>
+
+            <div class="metric-card">
+                <span>MACRO PRECISION</span>
+                <strong>82.05%</strong>
+                <small>Across three classes</small>
+            </div>
+
+            <div class="metric-card">
+                <span>MACRO RECALL</span>
+                <strong>82.66%</strong>
+                <small>Across three classes</small>
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE -->
+        <section class="performance-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        CLASS PERFORMANCE
+                    </span>
+
+                    <h2>
+                        Performance by class
+                    </h2>
+                </div>
+
+                <span class="section-meta">
+                    TEST SET · n = 878
+                </span>
+
+            </div>
+
+
+            <div class="class-performance">
+
+                <!-- NORMAL -->
+                <div class="class-card">
+
+                    <div class="class-card-header">
+
+                        <div class="class-name">
+                            <span class="class-indicator normal-indicator"></span>
+                            NORMAL
+                        </div>
+
+                        <span class="support">
+                            264 samples
+                        </span>
+
+                    </div>
+
+                    <div class="metric-bars">
+
+                        <div class="metric-bar-row">
+                            <span>Precision</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill normal-fill-insight"
+                                    style="width:95.77%"
+                                ></div>
+                            </div>
+
+                            <strong>95.77%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>Recall</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill normal-fill-insight"
+                                    style="width:94.32%"
+                                ></div>
+                            </div>
+
+                            <strong>94.32%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>F1 Score</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill normal-fill-insight"
+                                    style="width:95.04%"
+                                ></div>
+                            </div>
+
+                            <strong>95.04%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BACTERIAL -->
+                <div class="class-card">
+
+                    <div class="class-card-header">
+
+                        <div class="class-name">
+                            <span class="class-indicator bacterial-indicator"></span>
+                            BACTERIAL
+                        </div>
+
+                        <span class="support">
+                            400 samples
+                        </span>
+
+                    </div>
+
+                    <div class="metric-bars">
+
+                        <div class="metric-bar-row">
+                            <span>Precision</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill bacterial-fill-insight"
+                                    style="width:85.90%"
+                                ></div>
+                            </div>
+
+                            <strong>85.90%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>Recall</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill bacterial-fill-insight"
+                                    style="width:80.75%"
+                                ></div>
+                            </div>
+
+                            <strong>80.75%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>F1 Score</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill bacterial-fill-insight"
+                                    style="width:83.25%"
+                                ></div>
+                            </div>
+
+                            <strong>83.25%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VIRAL -->
+                <div class="class-card">
+
+                    <div class="class-card-header">
+
+                        <div class="class-name">
+                            <span class="class-indicator viral-indicator"></span>
+                            VIRAL
+                        </div>
+
+                        <span class="support">
+                            214 samples
+                        </span>
+
+                    </div>
+
+                    <div class="metric-bars">
+
+                        <div class="metric-bar-row">
+                            <span>Precision</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill viral-fill-insight"
+                                    style="width:64.46%"
+                                ></div>
+                            </div>
+
+                            <strong>64.46%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>Recall</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill viral-fill-insight"
+                                    style="width:72.90%"
+                                ></div>
+                            </div>
+
+                            <strong>72.90%</strong>
+                        </div>
+
+
+                        <div class="metric-bar-row">
+                            <span>F1 Score</span>
+
+                            <div class="metric-track">
+                                <div
+                                    class="metric-fill viral-fill-insight"
+                                    style="width:68.42%"
+                                ></div>
+                            </div>
+
+                            <strong>68.42%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONFUSION MATRIX + MODEL -->
+        <section class="insight-lower-grid">
+
+            <!-- CONFUSION MATRIX -->
+            <div class="confusion-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            ERROR ANALYSIS
+                        </span>
+
+                        <h2>
+                            Confusion matrix
+                        </h2>
+                    </div>
+
+                    <span class="section-meta">
+                        ACTUAL × PREDICTED
+                    </span>
+
+                </div>
+
+
+                <div class="matrix-wrapper">
+
+                    <div class="matrix-y-label">
+                        ACTUAL
+                    </div>
+
+                    <div>
+
+                        <div class="matrix-x-label">
+                            PREDICTED
+                        </div>
+
+                        <div class="matrix">
+
+                            <div></div>
+                            <span>N</span>
+                            <span>B</span>
+                            <span>V</span>
+
+
+                            <span>N</span>
+                            <div class="matrix-cell high">249</div>
+                            <div class="matrix-cell low">3</div>
+                            <div class="matrix-cell low">12</div>
+
+
+                            <span>B</span>
+                            <div class="matrix-cell low">3</div>
+                            <div class="matrix-cell high">323</div>
+                            <div class="matrix-cell medium">74</div>
+
+
+                            <span>V</span>
+                            <div class="matrix-cell low">8</div>
+                            <div class="matrix-cell medium">50</div>
+                            <div class="matrix-cell high">156</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="matrix-legend">
+
+                    <span>
+                        N = Normal
+                    </span>
+
+                    <span>
+                        B = Bacterial
+                    </span>
+
+                    <span>
+                        V = Viral
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODEL CARD -->
+            <div class="architecture-card">
+
+                <span class="section-label">
+                    MODEL ARCHITECTURE
+                </span>
+
+                <h2>
+                    EfficientNet-B0
+                </h2>
+
+                <p class="architecture-description">
+                    A pretrained convolutional neural network
+                    fine-tuned for three-class chest X-ray
+                    classification.
+                </p>
+
+
+                <div class="architecture-flow">
+
+                    <div class="arch-node">
+                        <strong>INPUT</strong>
+                        <span>224 × 224</span>
+                    </div>
+
+                    <div class="arch-arrow">↓</div>
+
+                    <div class="arch-node">
+                        <strong>FEATURES</strong>
+                        <span>EfficientNet-B0</span>
+                    </div>
+
+                    <div class="arch-arrow">↓</div>
+
+                    <div class="arch-node active-node">
+                        <strong>CLASSIFIER</strong>
+                        <span>1280 → 3</span>
+                    </div>
+
+                </div>
+
+
+                <div class="model-specs">
+
+                    <div>
+                        <span>Parameters</span>
+                        <strong>4.01M</strong>
+                    </div>
+
+                    <div>
+                        <span>Classes</span>
+                        <strong>3</strong>
+                    </div>
+
+                    <div>
+                        <span>Explainability</span>
+                        <strong>Grad-CAM</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATASET -->
+        <section class="dataset-card">
+
+            <div>
+
+                <span class="section-label">
+                    DATASET & EVALUATION
+                </span>
+
+                <h2>
+                    Patient-aware evaluation pipeline
+                </h2>
+
+                <p>
+                    The final dataset contains 5,856 images across
+                    three classes. Patient/group-aware splitting was
+                    used to prevent overlap between training,
+                    validation and test groups.
+                </p>
+
+            </div>
+
+
+            <div class="dataset-stats">
+
+                <div>
+                    <strong>5,856</strong>
+                    <span>Total images</span>
+                </div>
+
+                <div>
+                    <strong>4,077</strong>
+                    <span>Training</span>
+                </div>
+
+                <div>
+                    <strong>901</strong>
+                    <span>Validation</span>
+                </div>
+
+                <div>
+                    <strong>878</strong>
+                    <span>Test</span>
+                </div>
+
+                <div>
+                    <strong>0</strong>
+                    <span>Patient overlap</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="medical-disclaimer">
+
+            <span class="disclaimer-icon">i</span>
+
+            <div>
+
+                <strong>
+                    Research prototype
+                </strong>
+
+                <p>
+                    These evaluation metrics describe model
+                    performance on the project's test set and should
+                    not be interpreted as evidence of clinical
+                    diagnostic performance.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="insights.js"></script>
+
+</body>
+</html>

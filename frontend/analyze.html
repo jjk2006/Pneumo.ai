@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — Analyze X-ray</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-text">
+                <strong>PNEUMO</strong><span>.AI</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html" class="active">Analyze</a>
+            <a href="explain.html">Explain AI</a>
+            <a href="insights.html">Insights</a>
+            <a href="about.html">About</a>
+            <a href="/assistant.html">Assistant</a>
+        </nav>
+
+        <button class="nav-assistant">
+            <span class="status-dot"></span>
+            AI Assistant
+            <span class="arrow">↗</span>
+        </button>
+
+    </header>
+
+
+    <!-- ANALYZE SCREEN -->
+    <main class="analyze-page">
+
+        <section class="analyze-header">
+
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    AI X-RAY ANALYSIS
+                </div>
+
+                <h1>
+                    Analyze your
+                    <span>chest X-ray.</span>
+                </h1>
+
+                <p>
+                    Upload a chest X-ray to generate a three-class
+                    prediction using the trained EfficientNet-B0 model.
+                </p>
+            </div>
+
+            <div class="model-chip">
+                <span class="status-dot"></span>
+                EfficientNet-B0
+                <small>ONLINE</small>
+            </div>
+
+        </section>
+
+
+        <!-- WORKSPACE -->
+        <section class="analysis-workspace">
+
+            <!-- UPLOAD PANEL -->
+            <div class="upload-panel">
+
+                <div class="panel-top">
+                    <span>01 / INPUT</span>
+                    <span>CHEST X-RAY</span>
+                </div>
+
+
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">
+                        <div class="upload-arrow">↑</div>
+                    </div>
+
+                    <h2>Drop your X-ray here</h2>
+
+                    <p>
+                        Drag & drop your image into this area
+                        or select a file from your device.
+                    </p>
+
+                    <label class="browse-btn">
+                        Browse image
+                        <input
+                            type="file"
+                            id="xrayInput"
+                            accept="image/png,image/jpeg,image/jpg"
+                            hidden
+                        >
+                    </label>
+
+                    <span class="file-types">
+                        JPG · JPEG · PNG
+                    </span>
+
+                </div>
+
+
+                <!-- FILE PREVIEW -->
+                <div class="file-preview" id="filePreview">
+
+                    <div class="preview-image-wrapper">
+                        <img id="previewImage" src="" alt="X-ray preview">
+                    </div>
+
+                    <div class="file-info">
+
+                        <span class="preview-label">SELECTED IMAGE</span>
+
+                        <strong id="fileName">
+                            image.jpg
+                        </strong>
+
+                        <span id="fileSize">
+                            0 KB
+                        </span>
+
+                    </div>
+
+                    <button id="removeFile" class="remove-btn">
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYSIS INFO PANEL -->
+            <div class="analysis-panel">
+
+                <div class="panel-top">
+                    <span>02 / ANALYSIS</span>
+                    <span>MODEL PIPELINE</span>
+                </div>
+
+
+                <div class="pipeline">
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">01</div>
+
+                        <div>
+                            <strong>Preprocessing</strong>
+                            <p>224 × 224 · RGB · Normalized</p>
+                        </div>
+
+                        <span class="pipeline-status">READY</span>
+                    </div>
+
+
+                    <div class="pipeline-line"></div>
+
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">02</div>
+
+                        <div>
+                            <strong>EfficientNet-B0</strong>
+                            <p>Image feature extraction</p>
+                        </div>
+
+                        <span class="pipeline-status">READY</span>
+                    </div>
+
+
+                    <div class="pipeline-line"></div>
+
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">03</div>
+
+                        <div>
+                            <strong>Classification</strong>
+                            <p>NORMAL · BACTERIAL · VIRAL</p>
+                        </div>
+
+                        <span class="pipeline-status">READY</span>
+                    </div>
+
+
+                    <div class="pipeline-line"></div>
+
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">04</div>
+
+                        <div>
+                            <strong>Explainability</strong>
+                            <p>Grad-CAM visualization</p>
+                        </div>
+
+                        <span class="pipeline-status xai">XAI</span>
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-note">
+
+                    <span>✦</span>
+
+                    <p>
+                        The system generates a model prediction and
+                        an explainability visualization for the result.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION -->
+        <section class="analyze-action">
+
+            <div class="ready-message">
+                <span class="ready-dot"></span>
+
+                <div>
+                    <strong id="readyText">Ready for an image</strong>
+                    <span>Upload a chest X-ray to begin</span>
+                </div>
+            </div>
+
+            <button class="analyze-btn" id="analyzeBtn" disabled>
+                <span>Analyze X-ray</span>
+                <span>↗</span>
+            </button>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="medical-disclaimer">
+
+            <span class="disclaimer-icon">i</span>
+
+            <div>
+                <strong>Research prototype</strong>
+
+                <p>
+                    This system is designed for educational and research
+                    purposes. Its output should not be treated as a
+                    clinical diagnosis or a substitute for professional
+                    medical evaluation.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="analyze.js"></script>
+
+</body>
+</html>

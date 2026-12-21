@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — Analysis Result</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-text">
+                <strong>PNEUMO</strong><span>.AI</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html">Analyze</a>
+            <a href="explain.html">Explain AI</a>
+            <a href="insights.html">Insights</a>
+            <a href="about.html">About</a>
+            <a href="/assistant.html">Assistant</a>
+        </nav>
+
+        <button class="nav-assistant">
+            <span class="status-dot"></span>
+            AI Assistant
+            <span class="arrow">↗</span>
+        </button>
+
+    </header>
+
+
+    <main class="results-page">
+
+        <!-- HEADER -->
+        <section class="results-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    ANALYSIS COMPLETE
+                </div>
+
+                <h1>
+                    Model
+                    <span>result.</span>
+                </h1>
+
+                <p>
+                    The trained EfficientNet-B0 model has completed
+                    its classification of the uploaded chest X-ray.
+                </p>
+
+            </div>
+
+            <div class="result-time">
+                <span>ANALYSIS ID</span>
+                <strong>PX-03</strong>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN RESULT -->
+        <section class="result-layout">
+
+            <!-- Prediction -->
+            <div class="prediction-result-card">
+
+                <div class="result-card-label">
+                    MODEL PREDICTION
+                </div>
+
+                <div class="prediction-class">
+                    VIRAL
+                </div>
+
+                <div class="prediction-confidence">
+                    <strong>74.05%</strong>
+                    <span>model confidence</span>
+                </div>
+
+                <div class="confidence-ring">
+
+                    <div class="ring-inner">
+                        <span>VIRAL</span>
+                        <strong>74%</strong>
+                    </div>
+
+                </div>
+
+                <div class="result-status">
+                    <span></span>
+                    Highest predicted class
+                </div>
+
+            </div>
+
+
+            <!-- Probabilities -->
+            <div class="probability-card">
+
+                <div class="result-card-top">
+
+                    <div>
+                        <span class="result-card-label">
+                            CLASS PROBABILITIES
+                        </span>
+
+                        <h2>Prediction distribution</h2>
+                    </div>
+
+                    <span class="three-class">3 CLASSES</span>
+
+                </div>
+
+
+                <div class="probability-list">
+
+                    <div class="probability-row">
+
+                        <div class="probability-name">
+                            <span class="class-dot normal"></span>
+                            NORMAL
+                        </div>
+
+                        <div class="probability-track">
+                            <span
+                                class="probability-fill normal-fill"
+                                style="width: 2.59%"
+                            ></span>
+                        </div>
+
+                        <strong>2.59%</strong>
+
+                    </div>
+
+
+                    <div class="probability-row">
+
+                        <div class="probability-name">
+                            <span class="class-dot bacterial"></span>
+                            BACTERIAL
+                        </div>
+
+                        <div class="probability-track">
+                            <span
+                                class="probability-fill bacterial-fill"
+                                style="width: 23.36%"
+                            ></span>
+                        </div>
+
+                        <strong>23.36%</strong>
+
+                    </div>
+
+
+                    <div class="probability-row selected">
+
+                        <div class="probability-name">
+                            <span class="class-dot viral"></span>
+                            VIRAL
+                        </div>
+
+                        <div class="probability-track">
+                            <span
+                                class="probability-fill viral-fill"
+                                style="width: 74.05%"
+                            ></span>
+                        </div>
+
+                        <strong>74.05%</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="probability-footer">
+                    <span>Softmax output</span>
+                    <span>Sum = 100%</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMAGE + MODEL INFO -->
+        <section class="result-lower-grid">
+
+            <!-- Image -->
+            <div class="result-image-card">
+
+                <div class="result-card-top">
+                    <div>
+                        <span class="result-card-label">
+                            INPUT IMAGE
+                        </span>
+
+                        <h2>Analyzed X-ray</h2>
+                    </div>
+                </div>
+
+                <div class="result-image-wrapper">
+
+                    <img
+                        src="../static/uploads/test_xray.jpg"
+                        alt="Analyzed chest X-ray"
+                    >
+
+                    <div class="image-overlay-label">
+                        CHEST X-RAY
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Model information -->
+            <div class="model-info-card">
+
+                <span class="result-card-label">
+                    MODEL INFORMATION
+                </span>
+
+                <h2>What produced this result?</h2>
+
+                <div class="info-list">
+
+                    <div class="info-row">
+                        <span>Architecture</span>
+                        <strong>EfficientNet-B0</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Input size</span>
+                        <strong>224 × 224</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Classes</span>
+                        <strong>3</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Explainability</span>
+                        <strong class="cyan-text">Grad-CAM</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Test accuracy</span>
+                        <strong>82.92%</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Macro F1</span>
+                        <strong>82.24%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEXT ACTION -->
+        <section class="result-action">
+
+            <div>
+
+                <span class="result-card-label">
+                    NEXT STEP
+                </span>
+
+                <h2>
+                    See what influenced the prediction.
+                </h2>
+
+                <p>
+                    Use Grad-CAM to visualize image regions that
+                    contributed relatively more to the model's output.
+                </p>
+
+            </div>
+
+            <a href="explain.html" class="primary-btn">
+                <span>View AI Explanation</span>
+                <span class="btn-icon">↗</span>
+            </a>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+        <section class="medical-disclaimer">
+
+            <span class="disclaimer-icon">i</span>
+
+            <div>
+
+                <strong>Research prototype</strong>
+
+                <p>
+                    This output represents the model's prediction and
+                    should not be interpreted as a clinical diagnosis.
+                    Professional medical evaluation is required for
+                    real-world medical decisions.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="results.js"></script>
+
+</body>
+</html>

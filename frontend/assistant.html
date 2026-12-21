@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pneumo.AI — Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         AMBIENT BACKGROUND
+         ===================================================== -->
+
+    <div class="ambient ambient-one"></div>
+
+    <div class="ambient ambient-two"></div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+         ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="nav-left">
+
+            <a
+                href="/"
+                class="brand"
+            >
+
+                <div class="brand-mark">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+
+                <div class="brand-text">
+
+                    PNEUMO<span>.AI</span>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/analyze.html">
+                Analyze
+            </a>
+
+            <a href="/explain.html">
+                Explain AI
+            </a>
+
+            <a href="/insights.html">
+                Insights
+            </a>
+
+            <a
+                href="/assistant.html"
+                class="active"
+            >
+                Assistant
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <div class="nav-assistant">
+
+                <span class="status-dot"></span>
+
+                AI Assistant
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="assistant-page">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <section class="assistant-header">
+
+            <div class="eyebrow">
+
+                PNEUMO.AI ASSISTANT
+
+            </div>
+
+
+            <h1>
+
+                Your AI
+                <span>Health Assistant</span>
+
+            </h1>
+
+
+            <p>
+
+                Ask questions about pneumonia, chest X-rays,
+                your analysis results, or medical concepts.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ASSISTANT CONTAINER
+             ================================================= -->
+
+        <section class="assistant-container">
+
+
+            <!-- =============================================
+                 TOP BAR
+                 ============================================= -->
+
+            <div class="assistant-topbar">
+
+
+                <div class="assistant-profile">
+
+
+                    <div class="assistant-avatar">
+
+                        <span>✦</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Pneumo.AI Assistant
+                        </strong>
+
+
+                        <span>
+                            AI-powered medical information assistant
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="assistant-online">
+
+                    <span class="online-dot"></span>
+
+                    Online
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 CHAT AREA
+                 ============================================= -->
+
+            <div
+                class="chat-area"
+                id="chatArea"
+            >
+
+
+                <!-- =========================================
+                     WELCOME MESSAGE
+                     ========================================= -->
+
+                <div class="message assistant-message">
+
+
+                    <div class="message-avatar">
+
+                        ✦
+
+                    </div>
+
+
+                    <div class="message-content">
+
+
+                        <div class="message-name">
+
+                            Pneumo.AI
+
+                        </div>
+
+
+                        <div class="message-bubble">
+
+
+                            <p>
+
+                                Hello! 👋 I'm the Pneumo.AI Assistant.
+
+                            </p>
+
+
+                            <p>
+
+                                I can help you understand pneumonia,
+                                chest X-rays, your AI analysis results,
+                                and related medical concepts.
+
+                            </p>
+
+
+                            <p>
+
+                                What would you like to know?
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     SUGGESTED QUESTIONS
+                     ========================================= -->
+
+                <div class="suggested-section">
+
+
+                    <div class="suggested-title">
+
+                        You can ask me
+
+                    </div>
+
+
+                    <div class="suggested-questions">
+
+
+                        <button type="button">
+
+                            What is pneumonia?
+
+                        </button>
+
+
+                        <button type="button">
+
+                            What is bacterial pneumonia?
+
+                        </button>
+
+
+                        <button type="button">
+
+                            What is viral pneumonia?
+
+                        </button>
+
+
+                        <button type="button">
+
+                            How does chest X-ray analysis work?
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 INPUT AREA
+                 ============================================= -->
+
+            <div class="chat-input-area">
+
+
+                <div class="chat-input-wrapper">
+
+
+                    <textarea
+                        id="chatInput"
+                        placeholder="Ask your question..."
+                        rows="1"
+                    ></textarea>
+
+
+                    <button
+                        type="button"
+                        class="send-btn"
+                        id="sendBtn"
+                        aria-label="Send message"
+                    >
+
+                        <span>➤</span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="input-note">
+
+                    Press Enter to send • Shift + Enter for a new line
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DISCLAIMER
+             ================================================= -->
+
+        <section class="assistant-disclaimer">
+
+
+            <div class="disclaimer-icon">
+
+                !
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+
+                    Educational information only
+
+                </strong>
+
+
+                <p>
+
+                    Pneumo.AI is designed to provide general medical
+                    information and help explain AI-generated results.
+                    It is not a substitute for professional medical advice,
+                    diagnosis, or treatment.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer>
+
+        <div>
+
+            PNEUMO.AI
+
+        </div>
+
+
+        <span>
+
+            Explainable AI for Pneumonia Detection
+
+        </span>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         PNEUMO.AI ASSISTANT JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+
+        // =================================================
+        // ELEMENTS
+        // =================================================
+
+        const chatInput =
+            document.getElementById("chatInput");
+
+        const sendBtn =
+            document.getElementById("sendBtn");
+
+        const chatArea =
+            document.getElementById("chatArea");
+
+
+
+        // =================================================
+        // CONVERSATION HISTORY
+        // =================================================
+
+        let conversation = [];
+
+
+
+        // =================================================
+        // ESCAPE HTML
+        // =================================================
+
+        function escapeHtml(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+
+        // =================================================
+        // ADD USER MESSAGE
+        // =================================================
+
+        function addUserMessage(message) {
+
+            const userMessage =
+                document.createElement("div");
+
+
+            userMessage.className =
+                "message user-message";
+
+
+            userMessage.innerHTML = `
+
+                <div class="message-content">
+
+                    <div class="message-name">
+                        You
+                    </div>
+
+                    <div class="message-bubble">
+
+                        <p>
+                            ${escapeHtml(message)}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            chatArea.appendChild(
+                userMessage
+            );
+
+
+            chatArea.scrollTop =
+                chatArea.scrollHeight;
+
+        }
+
+
+
+        // =================================================
+        // ADD ASSISTANT MESSAGE
+        // =================================================
+
+        function addAssistantMessage(message) {
+
+            const assistantMessage =
+                document.createElement("div");
+
+
+            assistantMessage.className =
+                "message assistant-message";
+
+
+            assistantMessage.innerHTML = `
+
+                <div class="message-avatar">
+                    ✦
+                </div>
+
+                <div class="message-content">
+
+                    <div class="message-name">
+                        Pneumo.AI
+                    </div>
+
+                    <div class="message-bubble">
+
+                        <p>
+                            ${escapeHtml(message)}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            chatArea.appendChild(
+                assistantMessage
+            );
+
+
+            chatArea.scrollTop =
+                chatArea.scrollHeight;
+
+        }
+
+
+
+        // =================================================
+        // SHOW TYPING INDICATOR
+        // =================================================
+
+        function showTyping() {
+
+            const typingMessage =
+                document.createElement("div");
+
+
+            typingMessage.className =
+                "message assistant-message";
+
+
+            typingMessage.id =
+                "typingMessage";
+
+
+            typingMessage.innerHTML = `
+
+                <div class="message-avatar">
+                    ✦
+                </div>
+
+                <div class="message-content">
+
+                    <div class="message-name">
+                        Pneumo.AI
+                    </div>
+
+                    <div class="message-bubble">
+
+                        <p>
+                            Thinking...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            chatArea.appendChild(
+                typingMessage
+            );
+
+
+            chatArea.scrollTop =
+                chatArea.scrollHeight;
+
+        }
+
+
+
+        // =================================================
+        // REMOVE TYPING INDICATOR
+        // =================================================
+
+        function removeTyping() {
+
+            const typingMessage =
+                document.getElementById(
+                    "typingMessage"
+                );
+
+
+            if (typingMessage) {
+
+                typingMessage.remove();
+
+            }
+
+        }
+
+
+
+        // =================================================
+        // SEND MESSAGE
+        // =================================================
+
+        async function sendMessage() {
+
+
+            const message =
+                chatInput.value.trim();
+
+
+            // ---------------------------------------------
+            // EMPTY MESSAGE
+            // ---------------------------------------------
+
+            if (!message) {
+
+                return;
+
+            }
+
+
+            // ---------------------------------------------
+            // SHOW USER MESSAGE
+            // ---------------------------------------------
+
+            addUserMessage(
+                message
+            );
+
+
+            // ---------------------------------------------
+            // CLEAR INPUT
+            // ---------------------------------------------
+
+            chatInput.value = "";
+
+
+            chatInput.focus();
+
+
+            // ---------------------------------------------
+            // DISABLE BUTTON
+            // ---------------------------------------------
+
+            sendBtn.disabled = true;
+
+
+            // ---------------------------------------------
+            // SHOW THINKING
+            // ---------------------------------------------
+
+            showTyping();
+
+
+            try {
+
+
+                // =========================================
+                // CALL FLASK
+                // =========================================
+
+                const response =
+                    await fetch(
+                        "/assistant",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                message:
+                                    message,
+
+                                conversation:
+                                    conversation
+
+                            })
+
+                        }
+                    );
+
+
+                // =========================================
+                // PARSE RESPONSE
+                // =========================================
+
+                const data =
+                    await response.json();
+
+
+                // =========================================
+                // REMOVE THINKING
+                // =========================================
+
+                removeTyping();
+
+
+                // =========================================
+                // ERROR
+                // =========================================
+
+                if (
+                    !response.ok ||
+                    !data.success
+                ) {
+
+                    addAssistantMessage(
+
+                        data.error ||
+                        "Sorry, I couldn't process your question."
+
+                    );
+
+                    return;
+
+                }
+
+
+                // =========================================
+                // AI ANSWER
+                // =========================================
+
+                const answer =
+                    data.answer;
+
+
+                // =========================================
+                // DISPLAY ANSWER
+                // =========================================
+
+                addAssistantMessage(
+                    answer
+                );
+
+
+                // =========================================
+                // SAVE USER MESSAGE
+                // =========================================
+
+                conversation.push({
+
+                    role: "user",
+
+                    content: message
+
+                });
+
+
+                // =========================================
+                // SAVE AI RESPONSE
+                // =========================================
+
+                conversation.push({
+
+                    role: "assistant",
+
+                    content: answer
+
+                });
+
+
+                // =========================================
+                // KEEP LAST 6 MESSAGES
+                // =========================================
+
+                if (
+                    conversation.length > 6
+                ) {
+
+                    conversation =
+                        conversation.slice(-6);
+
+                }
+
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(
+                    "Assistant error:",
+                    error
+                );
+
+
+                removeTyping();
+
+
+                addAssistantMessage(
+
+                    "Unable to connect to the AI assistant. Please make sure Ollama is running."
+
+                );
+
+            }
+
+
+            finally {
+
+
+                sendBtn.disabled = false;
+
+                chatInput.focus();
+
+            }
+
+        }
+
+
+
+        // =================================================
+        // SEND BUTTON
+        // =================================================
+
+        sendBtn.addEventListener(
+            "click",
+            sendMessage
+        );
+
+
+
+        // =================================================
+        // ENTER TO SEND
+        // SHIFT + ENTER = NEW LINE
+        // =================================================
+
+        chatInput.addEventListener(
+            "keydown",
+            function(event) {
+
+
+                if (
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ) {
+
+                    event.preventDefault();
+
+                    sendMessage();
+
+                }
+
+            }
+        );
+
+
+
+        // =================================================
+        // SUGGESTED QUESTIONS
+        // =================================================
+
+        document
+            .querySelectorAll(
+                ".suggested-questions button"
+            )
+            .forEach(
+                button => {
+
+
+                    button.addEventListener(
+                        "click",
+                        function() {
+
+
+                            chatInput.value =
+                                this.textContent.trim();
+
+
+                            chatInput.focus();
+
+                        }
+                    );
+
+
+                }
+            );
+
+
+    </script>
+
+</body>
+
+</html>

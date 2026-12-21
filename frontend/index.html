@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — Explainable Pneumonia Detection</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+
+    <!-- =====================================================
+         HOME X-RAY IMAGE
+    ====================================================== -->
+
+    <style>
+
+        /*
+         * Real chest X-ray displayed inside
+         * the Home page scan card.
+         */
+
+        .xray-container {
+            position: relative;
+            overflow: hidden;
+            background: #05090d;
+        }
+
+
+        .home-xray-image {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            /*
+             * Keep the medical X-ray grayscale
+             * while slightly increasing visibility.
+             */
+
+            filter:
+                grayscale(100%)
+                contrast(1.08)
+                brightness(0.92);
+
+            opacity: 0.96;
+
+            z-index: 1;
+        }
+
+
+        /*
+         * UI elements remain above
+         * the real X-ray.
+         */
+
+        .xray-container .scan-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+
+        .xray-container .scan-corner {
+            z-index: 4;
+        }
+
+
+        .xray-container .scan-target {
+            z-index: 5;
+        }
+
+
+        /*
+         * Prevent old fake-lung CSS
+         * from affecting the X-ray.
+         */
+
+        .xray-container .lung-visual,
+        .xray-container .lung,
+        .xray-container .spine,
+        .xray-container .scan-beam {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         AMBIENT BACKGROUND
+    ====================================================== -->
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="navbar">
+
+
+        <!-- Brand -->
+
+        <a href="/" class="brand">
+
+            <div class="brand-mark">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <strong>PNEUMO</strong>
+                <span>.AI</span>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- Navigation -->
+
+        <nav class="nav-links">
+
+            <a href="/" class="active">
+                Home
+            </a>
+
+            <a href="/analyze.html">
+                Analyze
+            </a>
+
+            <a href="/explain.html">
+                Explain AI
+            </a>
+
+            <a href="/insights.html">
+                Insights
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+            <a href="/assistant.html">
+                Assistant
+            </a>
+
+        </nav>
+
+
+
+        <!-- AI Assistant -->
+
+        <button class="nav-assistant">
+
+            <span class="status-dot"></span>
+
+            AI Assistant
+
+            <span class="arrow">
+                ↗
+            </span>
+
+        </button>
+
+    </header>
+
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero">
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+
+                <!-- Eyebrow -->
+
+                <div class="eyebrow">
+
+                    <span class="eyebrow-dot"></span>
+
+                    EXPLAINABLE MEDICAL AI
+
+                </div>
+
+
+
+                <!-- Main heading -->
+
+                <h1>
+
+                    See beyond the
+
+                    <span>
+                        prediction.
+                    </span>
+
+                </h1>
+
+
+
+                <!-- Description -->
+
+                <p class="hero-description">
+
+                    An explainable AI system for three-class pneumonia
+                    classification from chest X-rays — designed to show
+                    not only <em>what</em> the model predicts, but
+                    <em>where</em> it focuses.
+
+                </p>
+
+
+
+                <!-- Hero buttons -->
+
+                <div class="hero-actions">
+
+
+                    <!-- Analyze -->
+
+                    <a
+                        href="/analyze.html"
+                        class="primary-btn"
+                    >
+
+                        <span>
+                            Analyze an X-ray
+                        </span>
+
+                        <span class="btn-icon">
+                            ↗
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- Explain AI -->
+
+                    <a
+                        href="/explain.html"
+                        class="secondary-btn"
+                    >
+
+                        Explore Explainable AI
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- Project statistics -->
+
+                <div class="hero-meta">
+
+
+                    <div class="meta-item">
+
+                        <strong>
+                            3
+                        </strong>
+
+                        <span>
+                            Classes
+                        </span>
+
+                    </div>
+
+
+                    <div class="meta-divider"></div>
+
+
+                    <div class="meta-item">
+
+                        <strong>
+                            82.92%
+                        </strong>
+
+                        <span>
+                            Test Accuracy
+                        </span>
+
+                    </div>
+
+
+                    <div class="meta-divider"></div>
+
+
+                    <div class="meta-item">
+
+                        <strong>
+                            Grad-CAM
+                        </strong>
+
+                        <span>
+                            Visual XAI
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+
+            <!-- =================================================
+                 X-RAY VISUAL
+            ================================================== -->
+
+            <div class="hero-visual">
+
+
+                <div class="scan-card">
+
+
+                    <!-- Scan Header -->
+
+                    <div class="scan-header">
+
+
+                        <div>
+
+                            <span class="scan-label">
+                                CHEST X-RAY
+                            </span>
+
+                            <span class="scan-id">
+                                PX · 03
+                            </span>
+
+                        </div>
+
+
+                        <div class="scan-live">
+
+                            <span></span>
+
+                            ANALYSIS READY
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         REAL CHEST X-RAY
+                    ================================================== -->
+
+                    <div class="xray-container">
+
+
+                        <!-- REAL CHEST X-RAY IMAGE -->
+
+                        <img
+                            src="/static/uploads/test_xray.jpg"
+                            alt="Chest X-ray"
+                            class="home-xray-image"
+                        >
+
+
+
+                        <!-- Scan grid -->
+
+                        <div class="scan-grid"></div>
+
+
+
+                        <!-- Scan corners -->
+
+                        <div class="scan-corner top-left"></div>
+
+                        <div class="scan-corner top-right"></div>
+
+                        <div class="scan-corner bottom-left"></div>
+
+                        <div class="scan-corner bottom-right"></div>
+
+
+
+                        <!-- AI focus target -->
+
+                        <div class="scan-target">
+
+                            <span></span>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         SCAN FOOTER
+                    ================================================== -->
+
+                    <div class="scan-footer">
+
+
+                        <span>
+                            224 × 224
+                        </span>
+
+
+                        <div class="scan-line">
+
+                            <span></span>
+
+                        </div>
+
+
+                        <span>
+                            AI VISION
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <!-- =================================================
+                     MODEL STATUS CARD
+                ================================================== -->
+
+                <div class="floating-card prediction-card">
+
+
+                    <div class="floating-label">
+
+                        MODEL STATUS
+
+                    </div>
+
+
+                    <div class="prediction-status">
+
+                        <span class="pulse"></span>
+
+                        Ready for analysis
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <!-- =================================================
+                     EXPLAINABILITY CARD
+                ================================================== -->
+
+                <div class="floating-card xai-card">
+
+
+                    <div class="xai-icon">
+
+                        ✦
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="floating-label">
+
+                            EXPLAINABILITY
+
+                        </span>
+
+
+                        <strong>
+
+                            Grad-CAM enabled
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <!-- =====================================================
+             FEATURE STRIP
+        ====================================================== -->
+
+        <section class="feature-strip">
+
+
+            <!-- Analyze -->
+
+            <div class="feature">
+
+                <span class="feature-number">
+                    01
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Analyze
+                    </strong>
+
+                    <p>
+                        Upload a chest X-ray
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Predict -->
+
+            <div class="feature">
+
+                <span class="feature-number">
+                    02
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Predict
+                    </strong>
+
+                    <p>
+                        EfficientNet-B0 classification
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Explain -->
+
+            <div class="feature">
+
+                <span class="feature-number">
+                    03
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Explain
+                    </strong>
+
+                    <p>
+                        Visualize model focus
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Understand -->
+
+            <div class="feature">
+
+                <span class="feature-number">
+                    04
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Understand
+                    </strong>
+
+                    <p>
+                        Explore the model's output
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <span>
+            PNEUMO.AI
+        </span>
+
+        <span>
+            Explainable Pneumonia Detection
+        </span>
+
+        <span>
+            Research Prototype
+        </span>
+
+    </footer>
+
+
+</body>
+
+</html>

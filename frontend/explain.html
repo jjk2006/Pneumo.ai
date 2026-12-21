@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PneumoAI — Explainable AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-text">
+                <strong>PNEUMO</strong><span>.AI</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="analyze.html">Analyze</a>
+
+            <a href="explain.html" class="active">
+                Explain AI
+            </a>
+
+            <a href="insights.html">
+                Insights
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="/assistant.html">
+                Assistant
+            </a>
+
+        </nav>
+
+
+        <button class="nav-assistant">
+
+            <span class="status-dot"></span>
+
+            AI Assistant
+
+            <span class="arrow">↗</span>
+
+        </button>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="explain-page">
+
+
+        <!-- HEADER -->
+
+        <section class="explain-header">
+
+            <div>
+
+                <div class="eyebrow">
+
+                    <span class="eyebrow-dot"></span>
+
+                    EXPLAINABLE AI
+
+                </div>
+
+
+                <h1>
+
+                    See what the model
+                    <span>focused on.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Grad-CAM provides a visual explanation of the
+                    regions that contributed relatively more to the
+                    model's prediction.
+
+                </p>
+
+            </div>
+
+
+            <div class="xai-status">
+
+                <span class="status-dot"></span>
+
+                GRAD-CAM ACTIVE
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PREDICTION SUMMARY -->
+
+        <section class="explain-summary">
+
+            <div class="summary-item">
+
+                <span>MODEL PREDICTION</span>
+
+                <strong>VIRAL</strong>
+
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <div class="summary-item">
+
+                <span>CONFIDENCE</span>
+
+                <strong class="cyan-value">
+                    74.05%
+                </strong>
+
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <div class="summary-item">
+
+                <span>EXPLANATION METHOD</span>
+
+                <strong>Grad-CAM</strong>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- VISUAL COMPARISON -->
+
+        <section class="xai-comparison">
+
+
+            <!-- ORIGINAL -->
+
+            <div class="xai-image-card">
+
+                <div class="xai-card-header">
+
+                    <div>
+
+                        <span>01 / INPUT</span>
+
+                        <h2>Original X-ray</h2>
+
+                    </div>
+
+
+                    <span class="image-tag">
+                        INPUT
+                    </span>
+
+                </div>
+
+
+                <div class="xai-image-wrapper">
+
+                    <img
+                        src="../static/uploads/test_xray.jpg"
+                        alt="Original chest X-ray"
+                    >
+
+
+                    <div class="image-corner top-left"></div>
+                    <div class="image-corner top-right"></div>
+                    <div class="image-corner bottom-left"></div>
+                    <div class="image-corner bottom-right"></div>
+
+                </div>
+
+
+                <div class="xai-image-footer">
+
+                    <span>
+                        ORIGINAL INPUT
+                    </span>
+
+                    <span>
+                        224 × 224
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONNECTION -->
+
+            <div class="xai-arrow">
+
+                <div class="arrow-line"></div>
+
+                <div class="arrow-circle">
+                    →
+                </div>
+
+                <span>
+                    MODEL<br>
+                    FOCUS
+                </span>
+
+            </div>
+
+
+
+            <!-- GRAD CAM -->
+
+            <div class="xai-image-card highlight-card">
+
+                <div class="xai-card-header">
+
+                    <div>
+
+                        <span>02 / EXPLANATION</span>
+
+                        <h2>Grad-CAM</h2>
+
+                    </div>
+
+
+                    <span class="image-tag xai-tag">
+                        XAI
+                    </span>
+
+                </div>
+
+
+                <div class="xai-image-wrapper">
+
+                    <img
+                        src="../static/results/gradcam_test.jpg"
+                        alt="Grad-CAM explanation heatmap"
+                    >
+
+
+                    <div class="image-corner top-left"></div>
+                    <div class="image-corner top-right"></div>
+                    <div class="image-corner bottom-left"></div>
+                    <div class="image-corner bottom-right"></div>
+
+                </div>
+
+
+                <div class="xai-image-footer">
+
+                    <span>
+                        MODEL ACTIVATION
+                    </span>
+
+                    <span class="heat-label">
+                        LOW → HIGH
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HEATMAP LEGEND -->
+
+        <section class="heatmap-legend">
+
+            <div class="legend-title">
+
+                <span>ACTIVATION SCALE</span>
+
+                <strong>
+                    Relative model focus
+                </strong>
+
+            </div>
+
+
+            <div class="gradient-scale">
+
+                <span>LOW</span>
+
+                <div class="gradient-bar"></div>
+
+                <span>HIGH</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EXPLANATION -->
+
+        <section class="explanation-grid">
+
+
+            <div class="explanation-main">
+
+                <span class="section-label">
+                    HOW TO READ THIS
+                </span>
+
+
+                <h2>
+                    What does the heatmap show?
+                </h2>
+
+
+                <p>
+
+                    The Grad-CAM visualization highlights image
+                    regions that contributed relatively more to the
+                    model's output for the selected class.
+
+                </p>
+
+
+                <p>
+
+                    In this example, the explanation corresponds
+                    to the model's <strong>VIRAL</strong> prediction.
+
+                </p>
+
+
+                <div class="important-note">
+
+                    <span>✦</span>
+
+                    <div>
+
+                        <strong>
+                            Important interpretation
+                        </strong>
+
+                        <p>
+
+                            A highlighted region represents model
+                            activation. It does not establish that
+                            the region is medically abnormal or that
+                            it represents a confirmed lesion.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="explanation-side">
+
+
+                <div class="focus-card">
+
+                    <span class="section-label">
+                        EXPLANATION PIPELINE
+                    </span>
+
+
+                    <div class="focus-step">
+
+                        <span>01</span>
+
+                        <div>
+                            <strong>
+                                Model prediction
+                            </strong>
+
+                            <p>
+                                VIRAL · 74.05%
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="focus-connector"></div>
+
+
+                    <div class="focus-step">
+
+                        <span>02</span>
+
+                        <div>
+                            <strong>
+                                Feature gradients
+                            </strong>
+
+                            <p>
+                                Target-class activation
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="focus-connector"></div>
+
+
+                    <div class="focus-step">
+
+                        <span>03</span>
+
+                        <div>
+                            <strong>
+                                Grad-CAM heatmap
+                            </strong>
+
+                            <p>
+                                Relative spatial importance
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CTA -->
+
+        <section class="explain-cta">
+
+            <div>
+
+                <span class="section-label">
+                    CONTINUE ANALYSIS
+                </span>
+
+                <h2>
+                    Want to inspect another X-ray?
+                </h2>
+
+                <p>
+                    Return to the analysis workspace and upload
+                    another image.
+                </p>
+
+            </div>
+
+
+            <a
+                href="analyze.html"
+                class="primary-btn"
+            >
+
+                <span>
+                    Analyze another X-ray
+                </span>
+
+                <span class="btn-icon">
+                    ↗
+                </span>
+
+            </a>
+
+        </section>
+
+
+
+        <!-- DISCLAIMER -->
+
+        <section class="medical-disclaimer">
+
+            <span class="disclaimer-icon">
+                i
+            </span>
+
+
+            <div>
+
+                <strong>
+                    Research prototype
+                </strong>
+
+
+                <p>
+
+                    Grad-CAM is an interpretability technique for
+                    understanding model behavior. It should not be
+                    interpreted as a clinical diagnostic tool.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="explain.js"></script>
+
+</body>
+
+</html>
